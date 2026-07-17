@@ -11,11 +11,24 @@ const COLORS = [
   '#eab308', // yellow
 ];
 
+const TEXTS = [
+  'Hello World',
+  'Hello Replit',
+  'Hello There',
+  'Hello Friend',
+  'Hello Universe',
+];
+
 function App() {
   const [colorIndex, setColorIndex] = useState(0);
+  const [textIndex, setTextIndex] = useState(0);
 
-  function handleClick() {
+  function handleColorClick() {
     setColorIndex((i) => (i + 1) % COLORS.length);
+  }
+
+  function handleTextClick() {
+    setTextIndex((i) => (i + 1) % TEXTS.length);
   }
 
   return (
@@ -32,23 +45,39 @@ function App() {
       }}
     >
       <h1 style={{ fontSize: '3rem', margin: 0, color: '#111827' }}>
-        Hello World
+        {TEXTS[textIndex]}
       </h1>
-      <button
-        onClick={handleClick}
-        style={{
-          backgroundColor: COLORS[colorIndex],
-          color: '#fff',
-          border: 'none',
-          borderRadius: '0.5rem',
-          padding: '0.75rem 2rem',
-          fontSize: '1.125rem',
-          cursor: 'pointer',
-          transition: 'background-color 0.3s ease',
-        }}
-      >
-        Change Color
-      </button>
+      <div style={{ display: 'flex', gap: '1rem' }}>
+        <button
+          onClick={handleColorClick}
+          style={{
+            backgroundColor: COLORS[colorIndex],
+            color: '#fff',
+            border: 'none',
+            borderRadius: '0.5rem',
+            padding: '0.75rem 2rem',
+            fontSize: '1.125rem',
+            cursor: 'pointer',
+            transition: 'background-color 0.3s ease',
+          }}
+        >
+          Change Color
+        </button>
+        <button
+          onClick={handleTextClick}
+          style={{
+            backgroundColor: '#6b7280',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '0.5rem',
+            padding: '0.75rem 2rem',
+            fontSize: '1.125rem',
+            cursor: 'pointer',
+          }}
+        >
+          Change Text
+        </button>
+      </div>
     </div>
   );
 }
